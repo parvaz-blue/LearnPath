@@ -1,4 +1,4 @@
-﻿const main=document.querySelector('main'),modal=document.querySelector('dialog')
+const main=document.querySelector('main'),modal=document.querySelector('dialog')
 const arrow='<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h19m-8-8 8 8-8 8"/></svg>'
 const start='<button class="btn" onclick="begin()">Create my path '+arrow+'</button>'
 const features=[
@@ -28,20 +28,7 @@ const topics={
 'Learn Python':['Print a greeting','Store values in lists','Write a reusable function','Build a quiz'],
 'Explore photography':['Frame a subject','Experiment with light','Capture movement','Create a photo story'],
 'Play guitar':['Tune and strum','Play two chords','Practice chord changes','Record a short progression']}
-const questions=[['What do you dream of learning?',Object.keys(topics)],['Where are you starting?',['Complete beginner','I know the basics','Intermediate','Advanced']],['How much time feels doable?',['10 minutes a day','20 minutes a day','30 minutes a day','60 minutes a day']],['When is your target?',['In 2 weeks','In 4 weeks','In 8 weeks','No fixed deadline']],['What tends to get in the way?',['A busy schedule','Losing motivation','Feeling overwhelmed','Not knowing where to start']]]
-let answers,index,custom
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-function begin(){modal.close();answers=[];index=0;custom='';ask()}
-function ask(){
-let [q,opts]=questions[index]
-popup(`<progress max="5" value="${index+1}"></progress><h2>${q}</h2><form>${opts.map((o,i)=>`<button type="button" class="option ${answers[index]===i?'selected':''}" onclick="choose(${i})">${o}</button>`).join('')}${index?'':`<input aria-label="Your own goal" placeholder="Or type your own goal" maxlength="70" value="${esc(custom)}">`}${index===4&&localStorage.plan?'<p>This will replace your saved plan.</p>':''}<button class="btn" ${answers[index]==null?'disabled':''}>${index===4?'Build my path':'Continue'} ${arrow}</button></form>${index?'<button style="margin-top:14px" onclick="index--;ask()">← Back</button>':''}`, 'Question '+(index+1)+' of 5')
-if(!index)modal.querySelector('input').oninput=e=>{custom=e.target.value;choose(custom.trim()?4:null)}
-modal.querySelector('form').onsubmit=e=>{e.preventDefault();if(answers[index]==null)return;if(++index<5)return ask()
-let [g,l,t,d,o]=answers
-localStorage.plan=JSON.stringify(make(g===4?custom.trim():Object.keys(topics)[g],l,[10,20,30,60][t],d,o))
-modal.close();go('dashboard')}
-}
-function choose(i){answers[index]=i;modal.querySelectorAll('.option').forEach((b,n)=>b.classList.toggle('selected',n===i));modal.querySelector('.btn').disabled=i==null;if(!index&&i!==4&&i!=null)modal.querySelector('input').value=custom=''}
 const day=86400000
 function make(goal,l,min,d,o){let days=[14,28,56,28][d];return {goal,l,min,d,o,days,end:Date.now()+(days-1)*day,count:0}}
 let plan,key
@@ -49,25 +36,30 @@ function save(){localStorage[key]=JSON.stringify(plan);board()}
 function date(t){return new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'})}
 function board(){
 const {goal,l,min,d,o,days,end,count}=plan, sample=key==='demo'
-let steps=Object.hasOwn(topics,goal)?topics[goal]:['Choose a simple example','Practice one core skill','Try it independently','Create a small project']
-const next=Math.floor(count*4/days),percent=Math.round(count*100/days)
+const steps=milestones()
+const p=plan.profile
+const pace=p?min+' min × '+p.frequency+(+p.frequency===1?' day/week':' days/week'):min+' min daily'
+const next=Math.floor(count*steps.length/days),percent=Math.round(count*100/days)
 let tip=['Split practice into two short breaks.','Keep a weekly snapshot of your best attempt.','Focus on just one example per session.','Follow one worked example before trying alone.'][o]
+if(p) tip=recommendation(p)
 let remaining=Math.max(0,Math.ceil((end-Date.now())/day)+1)
-main.innerHTML=`<div class="board"><div class="banner"><small>${sample?'Sample path':'My dashboard'}</small><h2>${esc(goal)}</h2><b>${min} min daily · ${d===3?'Check-in':'Target'} ${date(end)}</b></div><div class="grid"><div class="card"><h3>Your roadmap</h3><p>${questions[1][1][l]} · ${days} sessions</p>
+main.innerHTML=`<div class="board"><div class="banner"><small>${sample?'Sample path':'My dashboard'}</small><h2>${esc(goal)}</h2><b>${pace} · ${d===3?(p?'No deadline · Check-in':'Check-in'):'Target'} ${date(end)}</b></div>${modeBar()}<div class="grid"><div class="card"><small>Milestone roadmap · Sample activities</small><h3>${["Resource trail","Lesson studio","Hybrid roadmap"][modeIndex()]}</h3><p>${levels[l]} · ${days} session${days===1?"":"s"}</p>${p?"<p>"+esc(p.outcome)+"</p>":""}
 ${steps.map((s,i)=>{
-let from=Math.ceil(i*days/4),to=Math.ceil((i+1)*days/4)
-return `<div class="step ${i<next?'done':i===next?'active':''}" data-n="${i<next?'✓':i+1}"><details ${i===next?'open':''}><summary><small>Sessions ${from+1}–${to}</small>${s}</summary><p>${['Find a beginner demonstration and copy it slowly.','Start from memory, then check against an example.','Try a harder variation and identify one weak spot.','Work under a new constraint and teach your approach.'][l]} ${['Save your first attempt.','Repeat with a different example.','Compare two attempts and refine one detail.','Share your result and ask for feedback.'][i]}</p>${i===next?`<button class="btn" onclick="plan.history.push(plan.min);plan.time=(plan.time??plan.count*plan.min)+plan.min;plan.count++;save()">Complete session ${count+1} ✓</button>`:''}</details></div>`}).join('')}</div>
+let from=Math.ceil(i*days/steps.length),to=Math.ceil((i+1)*days/steps.length)
+return `<div class="step ${i<next?'done':i===next?'active':''}" data-n="${i<next?'✓':i+1}"><details ${i===next?'open':''}><summary><small>${to===from+1?"Session "+to:"Sessions "+(from+1)+"–"+to}</small>${s}</summary><p>${[modeIndex()===1?'Follow the worked example one step at a time.':modeIndex()===2?'Explore the resource first, then practice here.':'Follow one beginner example slowly.','Start from memory, then check against an example.','Try a harder variation and identify one weak spot.','Work under a new constraint and teach your approach.','Try one example without help and note where you need a hint.'][l]} ${['Save your first attempt.','Repeat with a different example.','Compare two attempts and refine one detail.','Share your result and ask for feedback.'][i]}</p>${activities(i)}${i===next?`<button class="btn" onclick="plan.history.push(plan.min);plan.time=(plan.time??plan.count*plan.min)+plan.min;plan.count++;save()">Complete session ${count+1} ✓</button>`:''}</details></div>`}).join('')}</div>
 <aside><div class="card"><small>Your progress</small><h3>${percent}% complete</h3><progress max="${days}" value="${count}"></progress><p>${count} of ${days} sessions · ${plan.time??count*min} min practiced</p>${count===days?'You made it! Take a moment to celebrate.':tip}
 ${count?'<br><button style="margin-top:12px" onclick="undo()">Undo last session</button>':''}</div>
-${count<days?`<div class="card"><h3>${remaining<days-count?'Let’s catch up gently':'Life got busy?'}</h3><p>Pick a pace that works for you. Your progress stays with you.</p><button class="btn outline" onclick="adjust()">Adjust my plan ${arrow}</button></div>`:''}${start}</aside></div></div>`
+${count<days?`<div class="card"><h3>${remaining<days-count?'Let’s catch up gently':'Life got busy?'}</h3><p>Pick a pace that works for you. Your progress stays with you.</p><button class="btn outline" onclick="adjust()">Adjust my plan ${arrow}</button></div>`:''}${p?profileSummary(p):""}${start}</aside></div></div>`
 }
 function undo(){plan.count--;plan.history?.pop();plan.time=plan.history?.reduce((a,b)=>a+b,0)??plan.count*plan.min;save()}
 function adjust(){
 const left=plan.days-plan.count
-const revised=Math.max(plan.end+7*day,Date.now()+(left-1)*day)
-popup(`<h2>Make room for life</h2><p>You have ${left} sessions left. What would help?</p><button class="option" id="extend">Give me more time<br>Resume at ${plan.min} min a day and finish by ${date(revised)}.</button>${plan.min>5?`<button class="option" id="short">Make sessions lighter<br>Practice one smaller example for ${Math.ceil(plan.min/2)} min a day.</button>`:''}`)
+const finish=Date.now()+Math.floor((left-1)*7/(plan.profile?.frequency||7))*day
+const revised=Math.max(plan.end+7*day,finish)
+const cadence=plan.profile?' per study day':' a day'
+popup(`<h2>Make room for life</h2><p>You have ${left} sessions left. What would help?</p><button class="option" id="extend">Give me more time<br>Resume at ${plan.min} min${cadence} and finish by ${date(revised)}.</button>${plan.min>5?`<button class="option" id="short">Make sessions lighter<br>Practice one smaller example for ${Math.ceil(plan.min/2)} min${cadence}.</button>`:''}`)
 modal.querySelector('#extend').onclick=()=>{plan.end=revised;modal.close();save()}
-if(plan.min>5)modal.querySelector('#short').onclick=()=>{plan.min=Math.ceil(plan.min/2);plan.end=Math.max(plan.end,Date.now()+(left-1)*day);plan.o=2;modal.close();save()}
+if(plan.min>5)modal.querySelector('#short').onclick=()=>{plan.min=Math.ceil(plan.min/2);plan.end=Math.max(plan.end,finish);plan.o=2;modal.close();save()}
 }
 function go(hash){if(location.hash==='#'+hash)render();else location.hash=hash}
 function render(){
