@@ -1,0 +1,151 @@
+﻿.skipLink{position:fixed;top:-100px;left:12px;z-index:10;background:white;padding:12px 18px;border-radius:12px}
+.skipLink:focus{top:12px}
+#content:focus,.presentation section:focus{outline:none}
+header :focus-visible,.hero :focus-visible,.presentation :focus-visible{outline:3px solid #ad5311;outline-offset:5px}
+header nav{gap:clamp(14px,2.3vw,44px)}
+.presentation{--gutter:max(7%,(100vw - 1270px)/2)}
+.presentation section{background:transparent;padding:clamp(65px,7.6vw,130px) var(--gutter)}
+.presentation h2{font-size:clamp(38px,3.85vw,69px);line-height:1.08;margin-top:15px;text-wrap:balance}
+.presentation h3{font:normal clamp(25px,2.1vw,35px)/1.12 Georgia;letter-spacing:-.035em}
+.presentation p{font-size:clamp(16px,1.23vw,20px);line-height:1.62;text-wrap:pretty}
+.presentation .split{display:grid;grid-template-columns:1fr 1fr;align-items:center;text-align:left;gap:8%}
+.split p{margin:20px 0}
+.presentation .moment{background:#f4f1e5;gap:6%}
+.art{background-image:url(journey.webp);background-size:204% 204%;aspect-ratio:1.5}
+.art.desk{border-radius:44% 44% 20px 20px;aspect-ratio:1.05;background-size:292% 204%;background-position:11% 0}
+.art.sign{background-position:100% 0}
+.art.book{background-position:0 100%}
+.art.fork{background-position:100% 100%}
+.textLink{display:inline-flex;align-items:center;gap:11px;color:#17583e;margin-top:9px;border-bottom:1px solid;padding-bottom:4px}
+.textLink:hover .arrow,.subjects button:hover svg{transform:translateX(4px)}
+.presentation svg{transition:transform .25s}
+.journey ol{display:grid;grid-template-columns:repeat(4,1fr);gap:4%;list-style:none;counter-reset:steps;margin:58px 0 0;padding:0;text-align:left}
+.journey li{position:relative;counter-increment:steps}
+.journey li:before{content:counter(steps,decimal-leading-zero);display:grid;place-items:center;width:55px;height:55px;border-radius:50%;background:#e2ebcf;color:#17583e;margin-bottom:22px;font:24px Georgia}
+.journey li:nth-child(even):before{background:#ffebc8;color:#82421f}
+.journey li:not(:last-child):after{content:"";position:absolute;left:68px;right:0;top:27px;border-top:2px dotted #a8bca5}
+.journey li p,.waysGrid p{font-size:16px;margin:13px 0}
+.presentation .examples{margin-top:clamp(52px,7vw,112px);padding:clamp(32px,5vw,80px);background:#e9efdf;border-radius:34px;grid-template-columns:4fr 5fr}
+.subjects{margin-top:24px;display:grid}
+.subjects button{display:flex;align-items:center;justify-content:space-between;text-align:left;border-bottom:1px solid #c4d2ba;padding:15px 0;font-size:17px;color:#455952}
+.subjects [aria-pressed=true]{color:#17583e;border-color:#17583e;font-weight:700}
+.subjects button:not([aria-pressed=true]) svg{opacity:0}
+#goalExample article,.simBody{animation:enter .32s ease}
+#goalExample article{padding:clamp(24px,3.2vw,56px);background:#fffdf7;border-radius:23px;box-shadow:0 15px 36px #1539250c}
+#goalExample h3{margin-top:12px;font-size:clamp(30px,2.55vw,44px)}
+#goalExample p{margin:10px 0 24px;font-size:15px}
+#goalExample article>div{display:flex;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid #d9dfd3}
+#goalExample b{color:#226649;font-size:13px;min-width:34px}
+#goalExample button{margin-top:22px}
+.presentation .ways{padding-top:15px}
+.waysGrid{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;gap:24px;text-align:left;margin-top:44px}
+.waysGrid article{border-radius:24px;overflow:hidden;background:#ebf0e3}
+.waysGrid article:nth-child(2){background:#fcf0d8}
+.waysGrid article:nth-child(3){background:#e4efeb}
+.waysGrid article>div+div{padding:clamp(20px,2.2vw,36px)}
+.waysGrid details{border:0;border-top:1px solid #123a292b;margin-top:20px;padding:15px 0 0}
+.presentation summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.presentation summary::-webkit-details-marker{display:none}
+.presentation summary:after{content:'+';font-size:22px;font-weight:400;line-height:1}
+.presentation details[open] summary:after{content:'−'}
+.presentation details[open] p{animation:enter .3s ease}
+.presentation .demo{background:#153f33;color:var(--paper);grid-template-columns:9fr 10fr}
+.demo>div:first-child p{color:#e3ebdf}
+.demo em,.demo small,.demo .textLink{color:#ffcb87}
+.demo :focus-visible{outline-color:#ffcb87}
+.simulation{border-radius:26px;overflow:hidden;background:var(--paper);color:var(--ink);box-shadow:0 20px 50px #051a1433}
+.simHead{display:flex;gap:14px;align-items:center;padding:21px 7%;background:#e2ebcf;font:24px Georgia}
+.simHead span,.simBody>span{display:block;font:14px "Segoe UI",sans-serif;color:#455952;margin-top:4px}
+.simBody{padding:6% 7%}
+.simBody p{margin:0 0 18px;font-size:16px}
+.simRow{display:grid;grid-template-columns:2fr 1fr 1fr;align-items:center;gap:6px;padding:12px 0;border-bottom:1px solid #dae0d4;font-size:15px}
+.simRow:first-of-type{color:#455952;font-size:13px}
+.simRow>*+*{text-align:right}
+.simRow b:last-child{color:#17583e}
+.simActions{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 16px;align-items:center}
+.simActions>*{font-size:14px;border-radius:28px;padding:11px 16px;border:1px solid #17583e}
+.simActions>*:hover{background:#226649;color:white}
+.simActions :focus-visible{outline-color:#ad5311}
+.presentation .answers{align-items:start;grid-template-columns:4fr 5fr}
+.answers details:first-child{border-top:1px solid #ddd}
+.answers summary{font-size:17px}
+.answers details p{font-size:16px;margin-bottom:0}
+.presentation .closing{text-align:left;background:linear-gradient(90deg,#fff1d6 5%,#fff1d6ce 34%,transparent 70%),url(trail.jpg) center 66%/cover;padding-block:9vw}
+.closing h2{max-width:10em;font-size:clamp(46px,5.2vw,86px);margin:0}
+.closing p{margin:20px 0 28px}
+.presentation footer{display:flex;align-items:center;gap:28px;max-width:none;padding:36px var(--gutter);font-size:14px;flex-wrap:wrap}
+.presentation .logo{margin-right:auto}
+@media(min-width:761px) and (max-width:1020px){
+header{padding:0 3%;gap:9px;font-size:13px}
+header .btn{padding:9px 12px}
+header .logo{font-size:21px}
+header .logo svg{width:34px}
+header nav{gap:12px}
+.hero{padding-left:6%}
+}
+@media(max-width:980px){
+.presentation{--gutter:5%}
+.presentation .split{gap:5%}
+.waysGrid{gap:12px}
+.waysGrid article>div+div{padding:18px}
+.journey ol{grid-template-columns:1fr 1fr;gap:26px}
+.journey li:nth-child(2):after{display:none}
+}
+@media(max-width:760px){
+.presentation{--gutter:6%}
+.presentation section{padding-block:56px}
+.presentation .split,.waysGrid{grid-template-columns:minmax(0,1fr);gap:30px}
+.presentation .desk{aspect-ratio:1.5;background-size:204% 204%;background-position:0 0;border-radius:22px}
+.presentation h2{font-size:clamp(34px,8vw,46px)}
+.journey ol{grid-template-columns:1fr;gap:10px;margin-top:34px}
+.journey li{padding-left:62px}
+.journey li:before{position:absolute;left:0;top:0;width:45px;height:45px;font-size:20px}
+.journey li:not(:last-child):after{display:block;left:22px;top:52px;bottom:0;right:auto;border-top:0;border-left:2px dotted #a8bca5}
+.journey li p{margin-top:7px}
+.presentation .examples{padding:24px 15px;gap:20px;border-radius:24px}
+.subjects{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}
+.subjects button{padding:7px 11px;border:1px solid #a8bca5;border-radius:23px;font-size:14px}
+.subjects [aria-pressed=true]{background:#17583e;color:white}
+.subjects svg{display:none}
+#goalExample article{padding:20px}
+.waysGrid{gap:18px;margin-top:30px}
+.waysGrid article>div+div{padding:22px}
+.simRow{font-size:13px;grid-template-columns:1.6fr .75fr 1fr}
+.simActions{gap:8px}
+.simActions>*{font-size:13px;padding:10px 11px}
+.presentation .closing{padding:48px 6% 50vw;background:linear-gradient(#fff1d6 45%,transparent 69%),url(trail.jpg) right bottom/auto 65% no-repeat,#fff1d6}
+.presentation footer{gap:16px}
+.presentation .logo{width:100%}
+}
+@media(max-width:375px){header{gap:7px;padding-inline:3%}header .logo{font-size:18px;gap:4px}header .btn{padding:7px 9px;font-size:11px}}
+@media(min-width:981px){
+.waysGrid article>div+div>p{min-height:calc(3 * 1.62em)}
+}
+@media(max-width:760px){
+header nav.open a{padding:5px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+.waysGrid article{transition:transform .25s ease}
+.waysGrid article:hover{transform:translateY(-4px)}
+}
+.presentation .parks{background:#f4f1e5}
+.parkHead,.parkNotes{display:grid;text-align:left;gap:5%;align-items:end}
+.parkHead{grid-template-columns:1.25fr 1fr}
+.parkHead h2 em{display:block}
+.parkHead p,.parkNotes p{margin:0}
+.parkHead p{font-size:clamp(17px,1.38vw,22px)}
+.parks figure{position:relative;margin:44px 0;border-radius:28px;overflow:hidden}
+.parks img{display:block;width:100%;height:auto}
+.parks figcaption{position:absolute;bottom:22px;left:24px;background:#fffdf7ed;padding:9px 17px;border-radius:40px;font-weight:600;font-size:14px}
+.parkNotes{grid-template-columns:repeat(3,1fr);align-items:start;margin-bottom:38px}
+.parkNotes p{font-size:16px;margin-top:12px}
+@media(min-width:761px) and (max-width:1140px){header nav{gap:12px;font-size:13px}header{padding:0 3%;gap:10px}}
+@media(min-width:761px) and (max-width:900px){header nav{display:none;position:absolute;top:70px;right:4%;padding:22px 28px;background:var(--paper);box-shadow:0 10px 40px #1233;border-radius:18px;font-size:16px}header nav.open{display:grid}.menu{display:block;font-size:22px}header .logo{margin-right:auto}}
+@media(max-width:760px){
+.parkHead,.parkNotes{grid-template-columns:1fr;gap:20px}
+.parks figure{margin:26px 0;border-radius:16px}
+.parks figcaption{position:static;font-size:13px;border-radius:0}
+.parkNotes{margin-bottom:26px}
+.parks .btn{padding:15px 18px;gap:10px;font-size:15px}
+.parks .arrow{flex:none}
+}
