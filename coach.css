@@ -1,0 +1,54 @@
+﻿.coachEntry,.coachHead,.coach .choices,.coach #report,.coachPair{display:flex;align-items:center;gap:13px}
+.coachEntry{width:100%;background:#17583e;border-radius:20px;color:#fffdf7;padding:14px 22px;margin:18px 0 -8px;text-align:left;font:23px Georgia}
+.coachEntry:hover{background:#226649;color:white}
+.coachEntry small{display:block;font:14px "Segoe UI",sans-serif;text-transform:none;letter-spacing:0;color:#e2ebcf;margin-top:3px}
+.coachEntry .arrow,.coachHead button:first-of-type{margin-left:auto}
+.coachEntry span:first-child,.coachHead>span{display:grid;place-items:center;background:#ffffff18;border-radius:50%;width:47px;height:47px}
+dialog:has(.coach){padding:0;width:min(630px,96vw);max-height:96dvh}
+.coach{height:min(850px,94dvh);display:flex;flex-direction:column;font-size:15px;overflow-wrap:anywhere}
+.coachHead{background:#17583e;color:white;padding:17px 22px;font-size:13px}
+.coachHead strong{font:24px Georgia}
+.coachHead button:hover{color:#ffebc8}
+.coachHead button:first-child{margin:0 auto 0 0}
+.coach .thread{position:relative;overflow:auto;padding:16px 22px;flex:1;background:#f8f8ef;overscroll-behavior:contain}
+.coach .context{padding:0 0 12px;font-size:14px}
+.bubble{width:fit-content;max-width:88%;background:white;padding:12px 16px;border-radius:18px 18px 18px 4px;margin:12px 0;white-space:pre-wrap}
+.bubble.mine{margin-left:auto;background:#dfead7;border-radius:18px 18px 4px 18px}
+.coach .sheet{padding:16px;background:white;border:1px solid #d9dfd3;border-radius:18px;margin:12px 0}
+.coach .sheet p,.coach .context p{font-size:14px;margin:8px 0}
+.coach .sheet details{padding:10px 0}
+.coach .choices{margin-top:16px;flex-wrap:wrap;gap:18px}
+.coach .choices .btn{margin:0;width:auto;padding:10px 18px}
+.coach .toggle{display:flex;align-items:center;gap:8px}
+.coach .toggle input{margin:0;width:auto;accent-color:#17583e}
+.coach .log label{min-width:0;margin:6px 0}
+.coach .log :is(select,input,textarea){padding:8px}
+.coach .compose{padding:12px 20px 16px;border-top:1px solid #d9dfd3}
+.coach .quick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.quick button{border-radius:25px;border:1px solid #cad6c4;font-size:13px;padding:5px 11px}
+.quick button:hover{background:#eef2e7}
+.coach #report{padding:8px 10px 8px 14px;border-radius:18px;border:1px solid #cad6c4;background:white}
+.coach #report:focus-within{border-color:#226649}
+.coach #report textarea{background:none;font:16px/1.4 "Segoe UI",sans-serif;resize:none;flex:1;min-width:0;border:0;outline:none;color:inherit}
+.coach #report .btn{padding:11px;margin:0;width:auto}
+.coach .foot{font-size:12px;color:#455952;margin-top:7px}
+.compare{font-size:14px;margin-top:6px}
+.compare>div{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:8px 0;border-bottom:1px solid #eef2e7}
+.compare span:last-child{color:#17583e;font-weight:600}
+@media(max-width:560px){
+.coachHead{padding:12px;gap:9px;font-size:11px}
+.coachHead strong{font-size:20px}
+.coachHead>span{display:none}
+.coach .thread,.coach .compose{padding:10px}
+.coach .sheet{padding:12px}
+.coach .quick button{font-size:12px;padding:4px 8px}
+.coachEntry{padding:12px;gap:10px;font-size:20px}
+.coachEntry small{font-size:12px}
+.compare{font-size:13px}
+.coach .choices{gap:14px}
+}
+@media(max-height:660px){.coach .quick{flex-wrap:nowrap;overflow:auto}.quick button{white-space:nowrap}.coach .foot{display:none}}
+.coach .brief{background:linear-gradient(90deg,#fff2d9 25%,#fff2d9b0 62%,#fff2d910),url(trail.jpg) center/cover;border-radius:17px;padding:16px 18px;font-size:14px}
+.coach .brief h4{font:24px Georgia;margin:6px 0}
+.coach .brief progress{display:block;width:54%;margin:9px 0}
+.coach .brief p{max-width:76%;color:var(--ink);background:#fffdf7ed;padding:8px 11px;border-radius:10px;font-size:13px}

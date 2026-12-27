@@ -75,13 +75,13 @@ function resources(title){
   return {cards,query,free}
 }
 function milestones(){
-  return (topics[subject()] || ['Choose a simple example','Practice one core skill','Try it independently','Create a small project']).slice(0,plan.days)
+  return (topics[subject()] || ['Choose a simple example','Practice one core skill','Try it independently','Create a small project']).slice(0,plan.phaseCount??plan.days)
 }
 function resourceCard(i,j,all=false){
   const title=milestones()[i]
   const {cards,query}=resources(title)
   const [name,url,desc,price,task]=cards[j]
-  const mins=modeIndex()===2?Math.floor(plan.min/2):plan.min
+  const mins=modeIndex()===2?Math.floor(activeMinutes/2):activeMinutes
   return `<article class="activity outside">
     <small>↗ External · ${mins?mins+' min suggested':'Quick preview'}</small>
     <h4>${name}</h4><span>${desc} · ${price}</span>
@@ -102,12 +102,12 @@ function pickResource(i,j){
   plan.picks[i]=j
   modal.close()
   save()
-  document.querySelectorAll('.step details')[i].open=true
+
 }
 function activities(i){
   const mode=modeIndex(),record=plan.study?.[i]
-  const mins=mode===2?Math.ceil(plan.min/2):plan.min
-  return (mode===1?'':resourceCard(i,plan.picks?.[i]??0))+
+  const mins=mode===2?Math.ceil(activeMinutes/2):activeMinutes
+  return (mode===1 || (mode===2 && activeMinutes===1)?'':resourceCard(i,plan.picks?.[i]??0))+
     (mode===0?'':`<article class="activity inside">
     <small>LearnPath · ${mins} min · Sample lesson</small>
     <h4>${record?.done?'Lesson complete ✓':'Practice & quiz'}</h4>
@@ -138,11 +138,11 @@ function lesson(i){
     entry.scores.push(Number(pass))
     if(pass)entry.done=true
     buttons.forEach((b,n)=>{b.disabled=true;b.classList.toggle('selected',n===correct)})
-    const wasOpen=document.querySelectorAll('.step details')[i].open
+
     save()
-    if(wasOpen)document.querySelectorAll('.step details')[i].open=true
+
     status.innerHTML=`<p><b>${pass?'1/1 · Lesson complete':'0/1 · Let’s review'}</b><br>${concept}</p>
-    <p class="fine">Quiz saved. Log study time separately with Complete session on your roadmap.</p>
+    <p class="fine">Quiz saved. Log study time separately with Log activity.</p>
     <button class="btn">${pass?'Back to roadmap':'Try again'}</button>`
     status.querySelector('button').onclick=()=>pass?modal.close():lesson(i)
     status.scrollIntoView({block:'nearest'})

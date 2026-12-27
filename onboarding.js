@@ -52,7 +52,7 @@ function content(){
       field('outcome','What would success look like?','I want to be able to…','area','required')
     case 2: return choices('level',levels)+field('experience','Knowledge and gaps (optional)','What feels easy? Where do you get stuck?','area')
     case 3: return `<div class="pair">${field('minutes','Minutes per study day','','number','required min="1" max="1440"')}${field('frequency','Study days per week','','number','required min="1" max="7"')}</div>
-      <output></output>`+field('schedule','Custom schedule (optional)','e.g. 15 minutes on weekdays, longer sessions on Sundays.','area')
+      <output></output>${availabilityFields()}`+field('schedule','Schedule notes (optional)','Reminders only. Set time limits above.','area')
     case 4: return choices('timing',['No deadline','Choose a date'])+`<div id="calendar">${field('deadline','Target date','','date',`min="${localDay()}" max="9999-12-31"`)}</div>`
     case 5: return choices('obstacles',barriers)+field('context','Anything else? (optional)','What made it hard to keep going last time?','area')
     case 6: return field('budget','Learning budget','Any amount, currency or limit')+
@@ -82,6 +82,7 @@ function ask(){
     }
     if(index===3) form.querySelector('output').textContent = form.checkValidity()?
       `${draft.minutes*draft.frequency} minutes of practice per week`:'Enter your usual study time'
+    if(index===3) previewAvailability(form)
     if(index===4){
       const hidden = draft.timing==='No deadline'
       form.querySelector('#calendar').hidden=hidden
@@ -91,7 +92,10 @@ function ask(){
     persist()
   }
   form.oninput = ({target})=>{
-    draft[target.name]=target.value
+    if(target.dataset.weekday){
+      draft.caps??={}
+      draft.caps[target.dataset.weekday]=target.value
+    }else draft[target.name]=target.value
     target.setCustomValidity('')
     refresh()
   }
@@ -121,6 +125,10 @@ function ask(){
       error.textContent='Choose a starting point or describe your experience.'
       return
     }
+    if(index===3 && Object.values(draft.caps||{}).filter(Number).length>Number(draft.frequency)){
+      error.textContent='Choose fewer weekdays or increase your days per week.'
+      return
+    }
     if(index===7&&!draft.mode){error.textContent='Choose a learning style to get started.';return}
     if(index<7){index++;ask();return}
     buildPlan()
@@ -136,6 +144,7 @@ function buildPlan(){
   result.days=Math.ceil(span*draft.frequency/7)
   result.end=fixed?new Date(draft.deadline+'T23:59:59').getTime():result.end
   result.profile=draft
+  result.startDay=todayNumber()
   localStorage.plan=JSON.stringify(result)
   localStorage.removeItem('learningDraft')
   modal.close()

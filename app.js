@@ -34,33 +34,6 @@ function make(goal,l,min,d,o){let days=[14,28,56,28][d];return {goal,l,min,d,o,d
 let plan,key
 function save(){localStorage[key]=JSON.stringify(plan);board()}
 function date(t){return new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'})}
-function board(){
-const {goal,l,min,d,o,days,end,count}=plan, sample=key==='demo'
-const steps=milestones()
-const p=plan.profile
-const pace=p?min+' min × '+p.frequency+(+p.frequency===1?' day/week':' days/week'):min+' min daily'
-const next=Math.floor(count*steps.length/days),percent=Math.round(count*100/days)
-let tip=['Split practice into two short breaks.','Keep a weekly snapshot of your best attempt.','Focus on just one example per session.','Follow one worked example before trying alone.'][o]
-if(p) tip=recommendation(p)
-let remaining=Math.max(0,Math.ceil((end-Date.now())/day)+1)
-main.innerHTML=`<div class="board"><div class="banner"><small>${sample?'Sample path':'My dashboard'}</small><h2>${esc(goal)}</h2><b>${pace} · ${d===3?(p?'No deadline · Check-in':'Check-in'):'Target'} ${date(end)}</b></div>${modeBar()}<div class="grid"><div class="card"><small>Milestone roadmap · Sample activities</small><h3>${["Resource trail","Lesson studio","Hybrid roadmap"][modeIndex()]}</h3><p>${levels[l]} · ${days} session${days===1?"":"s"}</p>${p?"<p>"+esc(p.outcome)+"</p>":""}
-${steps.map((s,i)=>{
-let from=Math.ceil(i*days/steps.length),to=Math.ceil((i+1)*days/steps.length)
-return `<div class="step ${i<next?'done':i===next?'active':''}" data-n="${i<next?'✓':i+1}"><details ${i===next?'open':''}><summary><small>${to===from+1?"Session "+to:"Sessions "+(from+1)+"–"+to}</small>${s}</summary><p>${[modeIndex()===1?'Follow the worked example one step at a time.':modeIndex()===2?'Explore the resource first, then practice here.':'Follow one beginner example slowly.','Start from memory, then check against an example.','Try a harder variation and identify one weak spot.','Work under a new constraint and teach your approach.','Try one example without help and note where you need a hint.'][l]} ${['Save your first attempt.','Repeat with a different example.','Compare two attempts and refine one detail.','Share your result and ask for feedback.'][i]}</p>${activities(i)}${i===next?`<button class="btn" onclick="plan.history.push(plan.min);plan.time=(plan.time??plan.count*plan.min)+plan.min;plan.count++;save()">Complete session ${count+1} ✓</button>`:''}</details></div>`}).join('')}</div>
-<aside><div class="card"><small>Your progress</small><h3>${percent}% complete</h3><progress max="${days}" value="${count}"></progress><p>${count} of ${days} sessions · ${plan.time??count*min} min practiced</p>${count===days?'You made it! Take a moment to celebrate.':tip}
-${count?'<br><button style="margin-top:12px" onclick="undo()">Undo last session</button>':''}</div>
-${count<days?`<div class="card"><h3>${remaining<days-count?'Let’s catch up gently':'Life got busy?'}</h3><p>Pick a pace that works for you. Your progress stays with you.</p><button class="btn outline" onclick="adjust()">Adjust my plan ${arrow}</button></div>`:''}${p?profileSummary(p):""}${start}</aside></div></div>`
-}
-function undo(){plan.count--;plan.history?.pop();plan.time=plan.history?.reduce((a,b)=>a+b,0)??plan.count*plan.min;save()}
-function adjust(){
-const left=plan.days-plan.count
-const finish=Date.now()+Math.floor((left-1)*7/(plan.profile?.frequency||7))*day
-const revised=Math.max(plan.end+7*day,finish)
-const cadence=plan.profile?' per study day':' a day'
-popup(`<h2>Make room for life</h2><p>You have ${left} sessions left. What would help?</p><button class="option" id="extend">Give me more time<br>Resume at ${plan.min} min${cadence} and finish by ${date(revised)}.</button>${plan.min>5?`<button class="option" id="short">Make sessions lighter<br>Practice one smaller example for ${Math.ceil(plan.min/2)} min${cadence}.</button>`:''}`)
-modal.querySelector('#extend').onclick=()=>{plan.end=revised;modal.close();save()}
-if(plan.min>5)modal.querySelector('#short').onclick=()=>{plan.min=Math.ceil(plan.min/2);plan.end=Math.max(plan.end,finish);plan.o=2;modal.close();save()}
-}
 function go(hash){if(location.hash==='#'+hash)render();else location.hash=hash}
 function render(){
 document.querySelector('nav').classList.remove('open')
@@ -69,7 +42,7 @@ let hash=location.hash.slice(1)
 if(['sample','dashboard'].includes(hash)){
 key=hash==='sample'||!localStorage.plan?'demo':'plan'
 plan=localStorage[key]?JSON.parse(localStorage[key]):{...make('Learn Spanish',0,20,1,0),count:9,end:Date.now()+18*day}
-plan.history??=Array(plan.count).fill(plan.min)
+resetView();plan.history??=Array(plan.count).fill(plan.min)
 board()
 }else home()
 if(hash==='faq')document.querySelector('footer').scrollIntoView();else scrollTo({top:0,behavior:'instant'})
